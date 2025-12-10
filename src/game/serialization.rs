@@ -174,7 +174,7 @@ impl Encode for PostFlopGame {
     }
 }
 
-impl Decode for PostFlopGame {
+impl<C> bincode::Decode<C> for PostFlopGame {
     fn decode<D: Decoder>(decoder: &mut D) -> Result<Self, DecodeError> {
         // version check
         let version = String::decode(decoder)?;
@@ -292,7 +292,7 @@ impl Encode for PostFlopNode {
     }
 }
 
-impl Decode for PostFlopNode {
+impl<C> bincode::Decode<C> for PostFlopNode {
     fn decode<D: Decoder>(decoder: &mut D) -> Result<Self, DecodeError> {
         // node instance
         let mut node = Self {
