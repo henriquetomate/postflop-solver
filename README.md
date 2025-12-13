@@ -1,11 +1,26 @@
+```
+npm install ../solver-wasm/pkg
+
+import init, { GameManager } from "postflop-solver-wasm";
+
+async function initSolver() {
+  await init(); // REQUIRED before using any exported symbols
+  const solver = new GameManager();
+  return solver;
+}
+
+```
+## Multithreading:
+
+Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Embedder-Policy: require-corp
+
+DevTools → Console → self.crossOriginIsolated → true
+
 # postflop-solver
 
 This is a fork of [b-inary's postflop solver] that I will be maintaining.
 
-> [!IMPORTANT]
-> **As of October 2023, I have started developing a poker solver as a business and have decided to suspend development of this open-source project. See [this issue] for more information.**
-
-[this issue]: https://github.com/b-inary/postflop-solver/issues/46
 [b-inary's postflop solver]: https://github.com/b-inary/postflop-solver
 
 ---
