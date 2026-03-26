@@ -1,26 +1,12 @@
-use rayon::{ThreadPool, ThreadPoolBuilder};
-use std::sync::OnceLock;
+// wasm-bindgen-rayon 1.3.0 calls build_global() which sets rayon's global
+// thread pool to the WASM worker pool. All rayon par_iter / par_for calls
+// inside solver-core automatically use it after initThreadPool resolves.
+pub use wasm_bindgen_rayon::init_thread_pool as initThreadPool;
 
-static THREAD_POOL: OnceLock<ThreadPool> = OnceLock::new();
-
-pub fn init(num_threads: usize) {
-    // get_or_init é thread-safe e evita o uso de `static mut` e `Once`
-    let _ = THREAD_POOL.get_or_init(|| {
-        ThreadPoolBuilder::new()
-            .num_threads(num_threads)
-            .build()
-            .expect("Failed to create thread pool")
-    });
-}
-
-pub fn install<R>(op: impl FnOnce() -> R + Send) -> R
+pub fn install<F, R>(f: F) -> R
 where
+    F: FnOnce() -> R + Send,
     R: Send,
 {
-    if let Some(pool) = THREAD_POOL.get() {
-        pool.install(op)
-    } else {
-        // fallback — ainda executa sem precisar de acesso inseguro ao estático
-        op()
-    }
+    f()
 }

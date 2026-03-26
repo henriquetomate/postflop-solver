@@ -852,6 +852,12 @@ impl PostFlopGame {
         self.total_bet_amount
     }
 
+    /// Returns the starting pot size.
+    #[inline]
+    pub fn starting_pot(&self) -> i32 {
+        self.tree_config.starting_pot
+    }
+
     /// Locks the strategy of the current node.
     ///
     /// The `strategy` argument must be a slice of the length of `#(actions) * #(private hands)`.
